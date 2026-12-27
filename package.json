@@ -1,0 +1,21 @@
+{
+  "name": "0-to-374-281-m3-one-concrete-tube-four-seasonal-parameter-sets-a-volume-gap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0 to 374.281 m³: One Concrete Tube, Four Seasonal Parameter Sets, a 374× Volume Gap — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Construction & Civil",
+    "CO-02",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}

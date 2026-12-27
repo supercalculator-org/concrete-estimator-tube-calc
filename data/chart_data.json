@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-00801",
+  "article_key": "concrete-tube-seasonal-temperature-comparison",
+  "title_en": "0 to 374.281 m³: One Concrete Tube, Four Seasonal Parameter Sets, a 374× Volume Gap",
+  "source_report": "https://www.supercalculator.top/insights/concrete-tube-seasonal-temperature-comparison",
+  "chart_type": "bar",
+  "unit": "m³",
+  "labels": [
+    "冬季/低温工况",
+    "过渡季基准",
+    "夏季/高温工况",
+    "极端气温工况"
+  ],
+  "values": [
+    0,
+    0,
+    126.292025,
+    374.281495
+  ],
+  "highlight_index": 3
+}

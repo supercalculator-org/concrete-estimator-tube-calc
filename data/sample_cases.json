@@ -1,0 +1,703 @@
+{
+  "article_id": "TRD-00801",
+  "article_key": "concrete-tube-seasonal-temperature-comparison",
+  "content_type": "data_trend_report",
+  "domain": "CO",
+  "sub_category": "CO-02",
+  "report_url": "https://www.supercalculator.top/insights/concrete-tube-seasonal-temperature-comparison",
+  "calculators": [
+    {
+      "id": "CO-1055",
+      "slug": "concrete-tube--co-1055",
+      "url": "https://www.supercalculator.top/calc/concrete-tube--co-1055",
+      "standard_ref": "REF-CO-02",
+      "title_en": "Concrete Estimator - Tube",
+      "title_zh": "混凝土圆管用量估算器",
+      "source_file": "src/concrete-tube--co-1055.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "outer_diameter",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.01,
+            "max": 10,
+            "step": 0.01,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "cm",
+              "mm",
+              "in",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "cm": 0.01,
+              "mm": 0.001,
+              "in": 0.0254,
+              "ft": 0.3048
+            }
+          },
+          {
+            "key": "inner_diameter",
+            "type": "number",
+            "default_value": 0.8,
+            "min": 0,
+            "max": 10,
+            "step": 0.01,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "cm",
+              "mm",
+              "in",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "cm": 0.01,
+              "mm": 0.001,
+              "in": 0.0254,
+              "ft": 0.3048
+            }
+          },
+          {
+            "key": "length",
+            "type": "number",
+            "default_value": 2,
+            "min": 0.01,
+            "max": 50,
+            "step": 0.01,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "cm",
+              "mm",
+              "in",
+              "ft",
+              "yd"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "cm": 0.01,
+              "mm": 0.001,
+              "in": 0.0254,
+              "ft": 0.3048,
+              "yd": 0.9144
+            }
+          },
+          {
+            "key": "quantity",
+            "type": "number",
+            "default_value": 10,
+            "min": 1,
+            "max": 10000,
+            "step": 1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "wastage_factor",
+            "type": "number",
+            "default_value": 5,
+            "min": 0,
+            "max": 50,
+            "step": 0.5,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "wall_thickness",
+            "unit": "m",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "single_volume",
+            "unit": "m³",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "total_volume",
+            "unit": "m³",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "total_volume_with_wastage",
+            "unit": "m³",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "outer_diameter": 1,
+            "inner_diameter": 0.8,
+            "length": 2,
+            "quantity": 10,
+            "wastage_factor": 5
+          },
+          "units": {
+            "outer_diameter": "m",
+            "inner_diameter": "m",
+            "length": "m",
+            "quantity": "empty",
+            "wastage_factor": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "outer_diameter": 0.6,
+            "inner_diameter": 0.55,
+            "length": 3,
+            "quantity": 20,
+            "wastage_factor": 8
+          },
+          "units": {
+            "outer_diameter": "m",
+            "inner_diameter": "m",
+            "length": "m",
+            "quantity": "empty",
+            "wastage_factor": "%"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "outer_diameter": 0.5,
+            "inner_diameter": 0.495,
+            "length": 2,
+            "quantity": 5,
+            "wastage_factor": 5
+          },
+          "units": {
+            "outer_diameter": "m",
+            "inner_diameter": "m",
+            "length": "m",
+            "quantity": "empty",
+            "wastage_factor": "%"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "outer_diameter": 24,
+            "inner_diameter": 18,
+            "length": 6,
+            "quantity": 15,
+            "wastage_factor": 6
+          },
+          "units": {
+            "outer_diameter": "in",
+            "inner_diameter": "in",
+            "length": "ft",
+            "quantity": "empty",
+            "wastage_factor": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "outer_diameter": 1.2,
+            "inner_diameter": 1,
+            "length": 4,
+            "quantity": 1,
+            "wastage_factor": 0
+          },
+          "units": {
+            "outer_diameter": "m",
+            "inner_diameter": "m",
+            "length": "m",
+            "quantity": "empty",
+            "wastage_factor": "%"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "CO-1194",
+      "slug": "co-02-007--co-1194",
+      "url": "https://www.supercalculator.top/calc/co-02-007--co-1194",
+      "standard_ref": "REF-CO-02",
+      "title_en": "Cantilever Slab · Deflection Check",
+      "title_zh": "悬挑板 · 挠度验算",
+      "source_file": "src/co-02-007--co-1194.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "cantilever_length",
+            "type": "number",
+            "default_value": 1500,
+            "min": 200,
+            "max": 6000,
+            "step": 10,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000,
+              "in": 25.4,
+              "ft": 304.8
+            }
+          },
+          {
+            "key": "slab_thickness",
+            "type": "number",
+            "default_value": 110,
+            "min": 50,
+            "max": 500,
+            "step": 5,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000,
+              "in": 25.4
+            }
+          },
+          {
+            "key": "slab_width",
+            "type": "number",
+            "default_value": 1000,
+            "min": 100,
+            "max": 5000,
+            "step": 50,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000
+            }
+          },
+          {
+            "key": "cover_thickness",
+            "type": "number",
+            "default_value": 20,
+            "min": 10,
+            "max": 60,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1
+            }
+          },
+          {
+            "key": "rebar_diameter",
+            "type": "number",
+            "default_value": 10,
+            "min": 4,
+            "max": 32,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1
+            }
+          },
+          {
+            "key": "rebar_area",
+            "type": "number",
+            "default_value": 393,
+            "min": 50,
+            "max": 5000,
+            "step": 10,
+            "default_unit": "mm²/m",
+            "allowed_units": [
+              "mm²/m",
+              "cm²/m"
+            ],
+            "unit_factors_to_si": {
+              "mm²/m": 1,
+              "cm²/m": 100
+            }
+          },
+          {
+            "key": "dead_load",
+            "type": "number",
+            "default_value": 3.5,
+            "min": 0,
+            "max": 50,
+            "step": 0.1,
+            "default_unit": "kN/m²",
+            "allowed_units": [
+              "kN/m²",
+              "N/mm²"
+            ],
+            "unit_factors_to_si": {
+              "kN/m²": 1,
+              "N/mm²": 1000
+            }
+          },
+          {
+            "key": "live_load",
+            "type": "number",
+            "default_value": 2.5,
+            "min": 0,
+            "max": 50,
+            "step": 0.1,
+            "default_unit": "kN/m²",
+            "allowed_units": [
+              "kN/m²",
+              "N/mm²"
+            ],
+            "unit_factors_to_si": {
+              "kN/m²": 1,
+              "N/mm²": 1000
+            }
+          },
+          {
+            "key": "quasi_permanent_factor",
+            "type": "number",
+            "default_value": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "default_unit": "",
+            "allowed_units": [
+              ""
+            ],
+            "unit_factors_to_si": {
+              "": 1
+            }
+          },
+          {
+            "key": "long_term_coefficient",
+            "type": "number",
+            "default_value": 2,
+            "min": 1,
+            "max": 3,
+            "step": 0.1,
+            "default_unit": "",
+            "allowed_units": [
+              ""
+            ],
+            "unit_factors_to_si": {
+              "": 1
+            }
+          },
+          {
+            "key": "concrete_grade",
+            "type": "select",
+            "default_value": "C30",
+            "min": 0,
+            "max": 0,
+            "step": 0,
+            "default_unit": "",
+            "allowed_units": [
+              ""
+            ],
+            "unit_factors_to_si": {
+              "": 1
+            },
+            "options": [
+              {
+                "value": "C25",
+                "label_zh": "C25（f_c=11.9, f_tk=1.78 MPa）",
+                "label_en": "C25 (f_c=11.9, f_tk=1.78 MPa)"
+              },
+              {
+                "value": "C30",
+                "label_zh": "C30（f_c=14.3, f_tk=2.01 MPa）",
+                "label_en": "C30 (f_c=14.3, f_tk=2.01 MPa)"
+              },
+              {
+                "value": "C35",
+                "label_zh": "C35（f_c=16.7, f_tk=2.20 MPa）",
+                "label_en": "C35 (f_c=16.7, f_tk=2.20 MPa)"
+              },
+              {
+                "value": "C40",
+                "label_zh": "C40（f_c=19.1, f_tk=2.39 MPa）",
+                "label_en": "C40 (f_c=19.1, f_tk=2.39 MPa)"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "deflection",
+            "unit": "mm",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "deflection_limit",
+            "unit": "mm",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "utilization_ratio",
+            "unit": "",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "short_term_stiffness",
+            "unit": "N·mm²",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "long_term_stiffness",
+            "unit": "N·mm²",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "rebar_stress",
+            "unit": "N/mm²",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "psi_coefficient",
+            "unit": "",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "cantilever_length": 1500,
+            "slab_thickness": 110,
+            "slab_width": 1000,
+            "cover_thickness": 20,
+            "rebar_diameter": 10,
+            "rebar_area": 393,
+            "dead_load": 3.5,
+            "live_load": 2.5,
+            "quasi_permanent_factor": 0.5,
+            "long_term_coefficient": 2,
+            "concrete_grade": "C30"
+          },
+          "units": {
+            "cantilever_length": "mm",
+            "slab_thickness": "mm",
+            "slab_width": "mm",
+            "cover_thickness": "mm",
+            "rebar_diameter": "mm",
+            "rebar_area": "mm²/m",
+            "dead_load": "kN/m²",
+            "live_load": "kN/m²"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "cantilever_length": 1800,
+            "slab_thickness": 110,
+            "slab_width": 1000,
+            "cover_thickness": 20,
+            "rebar_diameter": 10,
+            "rebar_area": 393,
+            "dead_load": 3.5,
+            "live_load": 2.5,
+            "quasi_permanent_factor": 0.5,
+            "long_term_coefficient": 2,
+            "concrete_grade": "C30"
+          },
+          "units": {
+            "cantilever_length": "mm",
+            "slab_thickness": "mm",
+            "slab_width": "mm",
+            "cover_thickness": "mm",
+            "rebar_diameter": "mm",
+            "rebar_area": "mm²/m",
+            "dead_load": "kN/m²",
+            "live_load": "kN/m²"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "cantilever_length": 2000,
+            "slab_thickness": 110,
+            "slab_width": 1000,
+            "cover_thickness": 20,
+            "rebar_diameter": 10,
+            "rebar_area": 393,
+            "dead_load": 3.5,
+            "live_load": 2.5,
+            "quasi_permanent_factor": 0.5,
+            "long_term_coefficient": 2,
+            "concrete_grade": "C30"
+          },
+          "units": {
+            "cantilever_length": "mm",
+            "slab_thickness": "mm",
+            "slab_width": "mm",
+            "cover_thickness": "mm",
+            "rebar_diameter": "mm",
+            "rebar_area": "mm²/m",
+            "dead_load": "kN/m²",
+            "live_load": "kN/m²"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "cantilever_length": 4,
+            "slab_thickness": 4.5,
+            "slab_width": 39.37,
+            "cover_thickness": 20,
+            "rebar_diameter": 10,
+            "rebar_area": 3,
+            "dead_load": 3,
+            "live_load": 2,
+            "quasi_permanent_factor": 0.5,
+            "long_term_coefficient": 2,
+            "concrete_grade": "C30"
+          },
+          "units": {
+            "cantilever_length": "ft",
+            "slab_thickness": "in",
+            "slab_width": "in",
+            "cover_thickness": "mm",
+            "rebar_diameter": "mm",
+            "rebar_area": "cm²/m",
+            "dead_load": "kN/m²",
+            "live_load": "kN/m²"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "cantilever_length": 1600,
+            "slab_thickness": 110,
+            "slab_width": 1000,
+            "cover_thickness": 20,
+            "rebar_diameter": 10,
+            "rebar_area": 393,
+            "dead_load": 3.5,
+            "live_load": 2.5,
+            "quasi_permanent_factor": 0.5,
+            "long_term_coefficient": 2,
+            "concrete_grade": "C30"
+          },
+          "units": {
+            "cantilever_length": "mm",
+            "slab_thickness": "mm",
+            "slab_width": "mm",
+            "cover_thickness": "mm",
+            "rebar_diameter": "mm",
+            "rebar_area": "mm²/m",
+            "dead_load": "kN/m²",
+            "live_load": "kN/m²"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

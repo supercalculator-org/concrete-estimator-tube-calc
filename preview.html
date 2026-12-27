@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0 to 374.281 m³: One Concrete Tube, Four Seasonal Parameter Sets, a 374× Volume Gap — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Construction &amp; Civil</span><span class="chip dark">CO-02</span><span class="chip dark">trend</span>
+<h1>0 to 374.281 m³: One Concrete Tube, Four Seasonal Parameter Sets, a 374× Volume Gap</h1>
+<div class="sub">Winter and transition-season sets hit an invalid boundary (inner diameter &gt; outer diameter) and return zero; only summer and extreme-temperature sets produce real volumes.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (m³)</h2><div class="card"><div class="bars">
+<div class="bar" style="height:4px"><span>0</span></div>
+<div class="bar" style="height:4px"><span>0</span></div>
+<div class="bar" style="height:47px"><span>126.292025</span></div>
+<div class="bar hl" style="height:140px"><span>374.281495</span></div>
+</div><div class="xlab">
+<div>冬季/低温工况</div>
+<div>过渡季基准</div>
+<div>夏季/高温工况</div>
+<div>极端气温工况</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/concrete-tube-seasonal-temperature-comparison" target="_blank" rel="noopener">https://www.supercalculator.top/insights/concrete-tube-seasonal-temperature-comparison</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/concrete-tube--co-1055" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"concrete-tube--co-1055":{"id":"CO-1055","title":"Concrete Estimator - Tube","url":"https://www.supercalculator.top/calc/concrete-tube--co-1055","inputs":[{"key":"outer_diameter","type":"number","def":1,"unit":"m","units":["m","cm","mm","in","ft"],"min":0.01,"max":10,"step":0.01,"options":null},{"key":"inner_diameter","type":"number","def":0.8,"unit":"m","units":["m","cm","mm","in","ft"],"min":0,"max":10,"step":0.01,"options":null},{"key":"length","type":"number","def":2,"unit":"m","units":["m","cm","mm","in","ft","yd"],"min":0.01,"max":50,"step":0.01,"options":null},{"key":"quantity","type":"number","def":10,"unit":"empty","units":["empty"],"min":1,"max":10000,"step":1,"options":null},{"key":"wastage_factor","type":"number","def":5,"unit":"%","units":["%"],"min":0,"max":50,"step":0.5,"options":null}],"outputs":[{"key":"wall_thickness","unit":"m","primary":false},{"key":"single_volume","unit":"m³","primary":false},{"key":"total_volume","unit":"m³","primary":true},{"key":"total_volume_with_wastage","unit":"m³","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"outer_diameter":1,"inner_diameter":0.8,"length":2,"quantity":10,"wastage_factor":5},"units":{"outer_diameter":"m","inner_diameter":"m","length":"m","quantity":"empty","wastage_factor":"%"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"outer_diameter":0.6,"inner_diameter":0.55,"length":3,"quantity":20,"wastage_factor":8},"units":{"outer_diameter":"m","inner_diameter":"m","length":"m","quantity":"empty","wastage_factor":"%"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"outer_diameter":0.5,"inner_diameter":0.495,"length":2,"quantity":5,"wastage_factor":5},"units":{"outer_diameter":"m","inner_diameter":"m","length":"m","quantity":"empty","wastage_factor":"%"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"outer_diameter":24,"inner_diameter":18,"length":6,"quantity":15,"wastage_factor":6},"units":{"outer_diameter":"in","inner_diameter":"in","length":"ft","quantity":"empty","wastage_factor":"%"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"outer_diameter":1.2,"inner_diameter":1,"length":4,"quantity":1,"wastage_factor":0},"units":{"outer_diameter":"m","inner_diameter":"m","length":"m","quantity":"empty","wastage_factor":"%"}}]},"co-02-007--co-1194":{"id":"CO-1194","title":"Cantilever Slab · Deflection Check","url":"https://www.supercalculator.top/calc/co-02-007--co-1194","inputs":[{"key":"cantilever_length","type":"number","def":1500,"unit":"mm","units":["mm","m","in","ft"],"min":200,"max":6000,"step":10,"options":null},{"key":"slab_thickness","type":"number","def":110,"unit":"mm","units":["mm","m","in"],"min":50,"max":500,"step":5,"options":null},{"key":"slab_width","type":"number","def":1000,"unit":"mm","units":["mm","m"],"min":100,"max":5000,"step":50,"options":null},{"key":"cover_thickness","type":"number","def":20,"unit":"mm","units":["mm"],"min":10,"max":60,"step":1,"options":null},{"key":"rebar_diameter","type":"number","def":10,"unit":"mm","units":["mm"],"min":4,"max":32,"step":1,"options":null},{"key":"rebar_area","type":"number","def":393,"unit":"mm²/m","units":["mm²/m","cm²/m"],"min":50,"max":5000,"step":10,"options":null},{"key":"dead_load","type":"number","def":3.5,"unit":"kN/m²","units":["kN/m²","N/mm²"],"min":0,"max":50,"step":0.1,"options":null},{"key":"live_load","type":"number","def":2.5,"unit":"kN/m²","units":["kN/m²","N/mm²"],"min":0,"max":50,"step":0.1,"options":null},{"key":"quasi_permanent_factor","type":"number","def":0.5,"unit":"","units":[""],"min":0,"max":1,"step":0.05,"options":null},{"key":"long_term_coefficient","type":"number","def":2,"unit":"","units":[""],"min":1,"max":3,"step":0.1,"options":null},{"key":"concrete_grade","type":"select","def":"C30","unit":"","units":[""],"min":0,"max":0,"step":0,"options":["C25","C30","C35","C40"]}],"outputs":[{"key":"deflection","unit":"mm","primary":true},{"key":"deflection_limit","unit":"mm","primary":false},{"key":"utilization_ratio","unit":"","primary":false},{"key":"short_term_stiffness","unit":"N·mm²","primary":false},{"key":"long_term_stiffness","unit":"N·mm²","primary":false},{"key":"rebar_stress","unit":"N/mm²","primary":false},{"key":"psi_coefficient","unit":"","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"cantilever_length":1500,"slab_thickness":110,"slab_width":1000,"cover_thickness":20,"rebar_diameter":10,"rebar_area":393,"dead_load":3.5,"live_load":2.5,"quasi_permanent_factor":0.5,"long_term_coefficient":2,"concrete_grade":"C30"},"units":{"cantilever_length":"mm","slab_thickness":"mm","slab_width":"mm","cover_thickness":"mm","rebar_diameter":"mm","rebar_area":"mm²/m","dead_load":"kN/m²","live_load":"kN/m²"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"cantilever_length":1800,"slab_thickness":110,"slab_width":1000,"cover_thickness":20,"rebar_diameter":10,"rebar_area":393,"dead_load":3.5,"live_load":2.5,"quasi_permanent_factor":0.5,"long_term_coefficient":2,"concrete_grade":"C30"},"units":{"cantilever_length":"mm","slab_thickness":"mm","slab_width":"mm","cover_thickness":"mm","rebar_diameter":"mm","rebar_area":"mm²/m","dead_load":"kN/m²","live_load":"kN/m²"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"cantilever_length":2000,"slab_thickness":110,"slab_width":1000,"cover_thickness":20,"rebar_diameter":10,"rebar_area":393,"dead_load":3.5,"live_load":2.5,"quasi_permanent_factor":0.5,"long_term_coefficient":2,"concrete_grade":"C30"},"units":{"cantilever_length":"mm","slab_thickness":"mm","slab_width":"mm","cover_thickness":"mm","rebar_diameter":"mm","rebar_area":"mm²/m","dead_load":"kN/m²","live_load":"kN/m²"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"cantilever_length":4,"slab_thickness":4.5,"slab_width":39.37,"cover_thickness":20,"rebar_diameter":10,"rebar_area":3,"dead_load":3,"live_load":2,"quasi_permanent_factor":0.5,"long_term_coefficient":2,"concrete_grade":"C30"},"units":{"cantilever_length":"ft","slab_thickness":"in","slab_width":"in","cover_thickness":"mm","rebar_diameter":"mm","rebar_area":"cm²/m","dead_load":"kN/m²","live_load":"kN/m²"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"cantilever_length":1600,"slab_thickness":110,"slab_width":1000,"cover_thickness":20,"rebar_diameter":10,"rebar_area":393,"dead_load":3.5,"live_load":2.5,"quasi_permanent_factor":0.5,"long_term_coefficient":2,"concrete_grade":"C30"},"units":{"cantilever_length":"mm","slab_thickness":"mm","slab_width":"mm","cover_thickness":"mm","rebar_diameter":"mm","rebar_area":"mm²/m","dead_load":"kN/m²","live_load":"kN/m²"}}]}};
+const CALCS = {};
+CALCS["concrete-tube--co-1055"] = (function () {
+function calculate(inputs, units) {
+  const steps = [];
+  const PI = Math.PI;
+  const g = (k, d) => (inputs && inputs[k] !== undefined && inputs[k] !== null) ? Number(inputs[k]) : d;
+  const u = (k, d) => (units && units[k]) ? units[k] : d;
+
+  const od_raw = g('outer_diameter', 1.0);
+  const id_raw = g('inner_diameter', 0.8);
+  const len_raw = g('length', 2.0);
+  const qty = g('quantity', 1);
+  const wast = g('wastage_factor', 5);
+
+  const LF = { m:1.0, cm:0.01, mm:0.001, in:0.0254, ft:0.3048, yd:0.9144 };
+  const fOd = LF[u('outer_diameter','m')] || 1.0;
+  const fId = LF[u('inner_diameter','m')] || 1.0;
+  const fLen = LF[u('length','m')] || 1.0;
+
+  const D = od_raw * fOd;
+  const d = id_raw * fId;
+  const L = len_raw * fLen;
+
+  steps.push({ step_no:1, key:'unit_normalization', formula:'X_si = X_raw × f_unit', substituted:`D=${D.toFixed(4)}m, d=${d.toFixed(4)}m, L=${L.toFixed(4)}m`, value:D, unit:'m' });
+
+  if (!(D > 0) || !(L > 0) || d < 0 || d >= D) {
+    return { outputs:{ wall_thickness:0, single_volume:0, total_volume:0, total_volume_with_wastage:0 }, steps, status:'critical', triggered_threshold_index:2 };
+  }
+
+  const t = (D - d) / 2;
+  steps.push({ step_no:2, key:'wall_thickness', formula:'t = (D - d) / 2', substituted:`(${D.toFixed(4)} - ${d.toFixed(4)}) / 2`, value:t, unit:'m' });
+
+  const V1 = PI * L * (D*D - d*d) / 4;
+  steps.push({ step_no:3, key:'single_volume', formula:'V1 = π·L·(D² - d²)/4', substituted:`π×${L.toFixed(4)}×(${D.toFixed(4)}²-${d.toFixed(4)}²)/4`, value:V1, unit:'m³' });
+
+  const Vt = V1 * qty;
+  steps.push({ step_no:4, key:'total_volume', formula:'Vt = V1 × n', substituted:`${V1.toFixed(6)} × ${qty}`, value:Vt, unit:'m³' });
+
+  const Vw = Vt * (1 + wast/100);
+  steps.push({ step_no:5, key:'total_volume_with_wastage', formula:'Vw = Vt × (1 + w/100)', substituted:`${Vt.toFixed(6)} × (1+${wast}/100)`, value:Vw, unit:'m³' });
+
+  const ratio = t / D;
+  let status = 'safe', trig = 0;
+  if (ratio < 0.05) { status='warning'; trig=1; }
+  if (ratio < 0.02) { status='critical'; trig=2; }
+
+  return { outputs:{ wall_thickness:t, single_volume:V1, total_volume:Vt, total_volume_with_wastage:Vw }, steps, status, triggered_threshold_index:trig };
+}
+return { calculate };
+})();
+
+CALCS["co-02-007--co-1194"] = (function () {
+function calculate(inputs, units) {
+  const I = (inputs && typeof inputs === 'object') ? inputs : {};
+  const U = (units && typeof units === 'object') ? units : {};
+
+  const toNum = function (v, d) {
+    if (v === null || v === undefined || v === '') return d;
+    const x = (typeof v === 'number') ? v : parseFloat(v);
+    return Number.isFinite(x) ? x : d;
+  };
+  const getV = function (k, d) { return toNum(I[k], d); };
+  const getU = function (k, d) {
+    const u = U[k];
+    return (u === null || u === undefined || u === '') ? d : u;
+  };
+  const sig = function (x) { return Number.isFinite(x) ? Number(x.toPrecision(10)) : 0; };
+
+  const LEN = { mm: 1, cm: 10, m: 1000, in: 25.4, ft: 304.8 };
+  const AREA = { 'mm²/m': 1, 'mm2/m': 1, 'cm²/m': 100, 'cm2/m': 100 };
+  const PRESS = { 'kN/m²': 1, 'kN/m2': 1, kPa: 1, 'N/mm²': 1000, 'N/mm2': 1000, MPa: 1000 };
+
+  const L = getV('cantilever_length', 1500) * (LEN[getU('cantilever_length', 'mm')] || 1);
+  const h = getV('slab_thickness', 110) * (LEN[getU('slab_thickness', 'mm')] || 1);
+  const b = getV('slab_width', 1000) * (LEN[getU('slab_width', 'mm')] || 1);
+  const cv = getV('cover_thickness', 20) * (LEN[getU('cover_thickness', 'mm')] || 1);
+  const db = getV('rebar_diameter', 10) * (LEN[getU('rebar_diameter', 'mm')] || 1);
+  const As = getV('rebar_area', 393) * (AREA[getU('rebar_area', 'mm²/m')] || 1);
+  const gk = getV('dead_load', 3.5) * (PRESS[getU('dead_load', 'kN/m²')] || 1);
+  const qk = getV('live_load', 2.5) * (PRESS[getU('live_load', 'kN/m²')] || 1);
+  const psiQ = Math.min(1, Math.max(0, getV('quasi_permanent_factor', 0.5)));
+  const theta = Math.max(1, getV('long_term_coefficient', 2.0));
+  let grade = 'C30';
+  if (I['concrete_grade'] !== undefined && I['concrete_grade'] !== null && I['concrete_grade'] !== '') {
+    grade = String(I['concrete_grade']);
+  }
+
+  const CONC = {
+    C25: { fc: 11.9, ftk: 1.78, Ec: 28000 },
+    C30: { fc: 14.3, ftk: 2.01, Ec: 30000 },
+    C35: { fc: 16.7, ftk: 2.20, Ec: 31500 },
+    C40: { fc: 19.1, ftk: 2.39, Ec: 32500 }
+  };
+  const cc = CONC[grade] || CONC.C30;
+  const Es = 200000;
+
+  const h0 = h - cv - db / 2;
+  const steps = [];
+
+  steps.push({ step_no: 1, key: 'geometry', formula: 'h0 = h - c - d/2', substituted: 'h=' + sig(h) + ' mm, c=' + sig(cv) + ' mm, d=' + sig(db) + ' mm', value: sig(h0), unit: 'mm' });
+
+  if (!(L > 0) || !(h > 0) || !(b > 0) || !(As > 0) || !(h0 > 5) || !(cc.Ec > 0)) {
+    return {
+      outputs: { deflection: 0, deflection_limit: 0, utilization_ratio: 0, short_term_stiffness: 0, long_term_stiffness: 0, rebar_stress: 0, psi_coefficient: 0 },
+      steps: steps,
+      status: 'critical',
+      triggered_threshold_index: 2
+    };
+  }
+
+  const Lm = L / 1000;
+  const qStd = gk + qk;
+  const qPerm = gk + psiQ * qk;
+  steps.push({ step_no: 2, key: 'load_combination', formula: 'q_k_total = g_k + q_k ; q_perm = g_k + psi_q·q_k', substituted: 'g_k=' + sig(gk) + ', q_k=' + sig(qk) + ', psi_q=' + sig(psiQ), value: sig(qPerm), unit: 'kN/m²' });
+
+  const Mk = qStd * Lm * Lm / 2;
+  const Mq = qPerm * Lm * Lm / 2;
+  steps.push({ step_no: 3, key: 'bending_moment', formula: 'M = q·L²/2', substituted: 'M_k=' + sig(Mk) + ' kN·m/m, M_q=' + sig(Mq) + ' kN·m/m', value: sig(Mq), unit: 'kN·m/m' });
+
+  const sigmaS = (Mq * 1e6) / (0.87 * h0 * As);
+  steps.push({ step_no: 4, key: 'steel_stress', formula: 'sigma_s = M_q/(0.87·h0·A_s)', substituted: 'M_q=' + sig(Mq * 1e6) + ' N·mm/m, h0=' + sig(h0) + ' mm, A_s=' + sig(As) + ' mm²/m', value: sig(sigmaS), unit: 'N/mm²' });
+
+  const rhoTe = As / (0.5 * b * h);
+  let psi = 1.1 - (0.65 * cc.ftk) / (rhoTe * sigmaS);
+  if (!Number.isFinite(psi)) psi = 1.0;
+  psi = Math.min(1.0, Math.max(0.2, psi));
+  steps.push({ step_no: 5, key: 'psi_coefficient', formula: 'psi = 1.1 - 0.65·f_tk/(rho_te·sigma_s), clamp[0.2,1.0]', substituted: 'f_tk=' + sig(cc.ftk) + ' N/mm², rho_te=' + sig(rhoTe), value: sig(psi), unit: '' });
+
+  const alphaE = Es / cc.Ec;
+  const rho = As / (b * h0);
+  const denom = 1.15 * psi + 0.2 + (6 * alphaE * rho) / 1.0;
+  let Bs = (Es * As * h0 * h0) / denom;
+  if (!Number.isFinite(Bs) || Bs <= 0) Bs = 1e-9;
+  steps.push({ step_no: 6, key: 'short_term_stiffness', formula: 'B_s = E_s·A_s·h0²/(1.15·psi + 0.2 + 6·alpha_E·rho)', substituted: 'alpha_E=' + sig(alphaE) + ', rho=' + sig(rho), value: sig(Bs), unit: 'N·mm²' });
+
+  let Bl = Bs;
+  const denomB = Mq * (theta - 1) + Mk;
+  if (denomB > 0 && Mk > 0) Bl = (Mk / denomB) * Bs;
+  if (!Number.isFinite(Bl) || Bl <= 0) Bl = Bs;
+  steps.push({ step_no: 7, key: 'long_term_stiffness', formula: 'B = M_k·B_s/[M_q·(theta-1) + M_k]', substituted: 'M_k=' + sig(Mk) + ', M_q=' + sig(Mq) + ', theta=' + sig(theta), value: sig(Bl), unit: 'N·mm²' });
+
+  const qLine = qPerm * 1e-3 * b;
+  const f = (qLine * Math.pow(L, 4)) / (8 * Bl);
+  const fLim = L / 100;
+  steps.push({ step_no: 8, key: 'deflection', formula: 'f = q·L⁴/(8·B)', substituted: 'q=' + sig(qLine) + ' N/mm, L=' + sig(L) + ' mm, B=' + sig(Bl) + ' N·mm²', value: sig(f), unit: 'mm' });
+
+  const ratio = (fLim > 0 && Number.isFinite(f)) ? f / fLim : 0;
+  steps.push({ step_no: 9, key: 'utilization', formula: 'ratio = f/[f] , [f] = L/100', substituted: '[f]=' + sig(fLim) + ' mm', value: sig(ratio), unit: '' });
+
+  let status = 'safe';
+  let tidx = 0;
+  if (ratio > 1.0) { status = 'critical'; tidx = 2; }
+  else if (ratio >= 0.8) { status = 'warning'; tidx = 1; }
+
+  return {
+    outputs: {
+      deflection: sig(f),
+      deflection_limit: sig(fLim),
+      utilization_ratio: sig(ratio),
+      short_term_stiffness: sig(Bs),
+      long_term_stiffness: sig(Bl),
+      rebar_stress: sig(sigmaS),
+      psi_coefficient: sig(psi)
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: tidx
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>

@@ -1,0 +1,361 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-00801",
+    "key": "concrete-tube-seasonal-temperature-comparison",
+    "kind": "trend",
+    "domain": "CO",
+    "sub_category": "CO-02",
+    "report_url": "https://www.supercalculator.top/insights/concrete-tube-seasonal-temperature-comparison"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_co_1055_concrete_tube_co_1055",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CO-1055",
+      "slug": "concrete-tube--co-1055",
+      "site_url": "https://www.supercalculator.top/calc/concrete-tube--co-1055",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "outer_diameter": {
+            "type": "number",
+            "description": "outer_diameter (m)",
+            "default": 1
+          },
+          "outer_diameter_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "in",
+              "ft"
+            ],
+            "default": "m"
+          },
+          "inner_diameter": {
+            "type": "number",
+            "description": "inner_diameter (m)",
+            "default": 0.8
+          },
+          "inner_diameter_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "in",
+              "ft"
+            ],
+            "default": "m"
+          },
+          "length": {
+            "type": "number",
+            "description": "length (m)",
+            "default": 2
+          },
+          "length_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "in",
+              "ft",
+              "yd"
+            ],
+            "default": "m"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "quantity (empty)",
+            "default": 10
+          },
+          "quantity_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "wastage_factor": {
+            "type": "number",
+            "description": "wastage_factor (%)",
+            "default": 5
+          },
+          "wastage_factor_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          }
+        },
+        "required": [
+          "outer_diameter",
+          "inner_diameter",
+          "length",
+          "quantity",
+          "wastage_factor"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "wall_thickness": {
+            "type": "number",
+            "description": "wall_thickness (m)"
+          },
+          "single_volume": {
+            "type": "number",
+            "description": "single_volume (m³)"
+          },
+          "total_volume": {
+            "type": "number",
+            "description": "total_volume (m³)"
+          },
+          "total_volume_with_wastage": {
+            "type": "number",
+            "description": "total_volume_with_wastage (m³)"
+          }
+        }
+      },
+      "source": "src/concrete-tube--co-1055.js"
+    },
+    {
+      "name": "calc_co_1194_co_02_007_co_1194",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CO-1194",
+      "slug": "co-02-007--co-1194",
+      "site_url": "https://www.supercalculator.top/calc/co-02-007--co-1194",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cantilever_length": {
+            "type": "number",
+            "description": "cantilever_length (mm)",
+            "default": 1500
+          },
+          "cantilever_length_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "default": "mm"
+          },
+          "slab_thickness": {
+            "type": "number",
+            "description": "slab_thickness (mm)",
+            "default": 110
+          },
+          "slab_thickness_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "slab_width": {
+            "type": "number",
+            "description": "slab_width (mm)",
+            "default": 1000
+          },
+          "slab_width_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m"
+            ],
+            "default": "mm"
+          },
+          "cover_thickness": {
+            "type": "number",
+            "description": "cover_thickness (mm)",
+            "default": 20
+          },
+          "cover_thickness_unit": {
+            "type": "string",
+            "enum": [
+              "mm"
+            ],
+            "default": "mm"
+          },
+          "rebar_diameter": {
+            "type": "number",
+            "description": "rebar_diameter (mm)",
+            "default": 10
+          },
+          "rebar_diameter_unit": {
+            "type": "string",
+            "enum": [
+              "mm"
+            ],
+            "default": "mm"
+          },
+          "rebar_area": {
+            "type": "number",
+            "description": "rebar_area (mm²/m)",
+            "default": 393
+          },
+          "rebar_area_unit": {
+            "type": "string",
+            "enum": [
+              "mm²/m",
+              "cm²/m"
+            ],
+            "default": "mm²/m"
+          },
+          "dead_load": {
+            "type": "number",
+            "description": "dead_load (kN/m²)",
+            "default": 3.5
+          },
+          "dead_load_unit": {
+            "type": "string",
+            "enum": [
+              "kN/m²",
+              "N/mm²"
+            ],
+            "default": "kN/m²"
+          },
+          "live_load": {
+            "type": "number",
+            "description": "live_load (kN/m²)",
+            "default": 2.5
+          },
+          "live_load_unit": {
+            "type": "string",
+            "enum": [
+              "kN/m²",
+              "N/mm²"
+            ],
+            "default": "kN/m²"
+          },
+          "quasi_permanent_factor": {
+            "type": "number",
+            "description": "quasi_permanent_factor (-)",
+            "default": 0.5
+          },
+          "quasi_permanent_factor_unit": {
+            "type": "string",
+            "enum": [
+              ""
+            ],
+            "default": ""
+          },
+          "long_term_coefficient": {
+            "type": "number",
+            "description": "long_term_coefficient (-)",
+            "default": 2
+          },
+          "long_term_coefficient_unit": {
+            "type": "string",
+            "enum": [
+              ""
+            ],
+            "default": ""
+          },
+          "concrete_grade": {
+            "type": "string",
+            "description": "concrete_grade (-)",
+            "enum": [
+              "C25",
+              "C30",
+              "C35",
+              "C40"
+            ],
+            "default": "C30"
+          },
+          "concrete_grade_unit": {
+            "type": "string",
+            "enum": [
+              ""
+            ],
+            "default": ""
+          }
+        },
+        "required": [
+          "cantilever_length",
+          "slab_thickness",
+          "slab_width",
+          "cover_thickness",
+          "rebar_diameter",
+          "rebar_area",
+          "dead_load",
+          "live_load",
+          "quasi_permanent_factor",
+          "long_term_coefficient",
+          "concrete_grade"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "deflection": {
+            "type": "number",
+            "description": "deflection (mm)"
+          },
+          "deflection_limit": {
+            "type": "number",
+            "description": "deflection_limit (mm)"
+          },
+          "utilization_ratio": {
+            "type": "number",
+            "description": "utilization_ratio (-)"
+          },
+          "short_term_stiffness": {
+            "type": "number",
+            "description": "short_term_stiffness (N·mm²)"
+          },
+          "long_term_stiffness": {
+            "type": "number",
+            "description": "long_term_stiffness (N·mm²)"
+          },
+          "rebar_stress": {
+            "type": "number",
+            "description": "rebar_stress (N/mm²)"
+          },
+          "psi_coefficient": {
+            "type": "number",
+            "description": "psi_coefficient (-)"
+          }
+        }
+      },
+      "source": "src/co-02-007--co-1194.js"
+    }
+  ]
+}
